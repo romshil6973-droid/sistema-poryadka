@@ -35,20 +35,18 @@ assert.equal(paymentHref('javascript:alert(1)', '?utm_source=vk'), null)
 assert.equal(paymentHref('not a link', '?utm_source=vk'), null)
 assert.equal(paymentHref('', ''), null)
 
-const bases = [...html.matchAll(/data-pay-base="([^"]*)"/g)]
-assert.equal(bases.length, 1, 'data-pay-base должен быть ровно один')
-const base = bases[0][1]
-assert.equal(base, '', 'до активации магазина data-pay-base должен быть пустым')
-assert.match(html, /Купить за 1 490 ₽/)
-assert.match(html, /Оплата онлайн через Robokassa/)
-assert.doesNotMatch(html, /Оплата откроется в ближайшее время/)
-assert.doesNotMatch(html, /Скоро в продаже/)
-assert.doesNotMatch(html, /Скоро — оплата/)
+// 02.12: касса (Robokassa) не включена, поэтому на /magazin/ нет кнопок «Купить», обещаний онлайн-оплаты и data-pay-*.
+// Живой путь — письмо. pay-link.js остаётся в репозитории для включения кассы после «да» Романа и новой сверки с Коммерсантом;
+// чтобы вернуть кнопку, нужны data-pay-base и data-pay-button в разметке, <script type="module" src="pay-link.js"> и правка этих проверок.
+assert.doesNotMatch(html, /data-pay-base|data-pay-button|data-pay-note/, 'на /magazin/ не должно быть кнопок оплаты, пока касса не включена')
+assert.doesNotMatch(html, /Robokassa|Робокасса|Оплата онлайн|Купить за/i)
+assert.doesNotMatch(html, /pay-link\.js/)
 assert.doesNotMatch(html, /payform\.ru|paymentLinkId|prodamus|Продамус/i)
 assert.doesNotMatch(html, /widget|robokassa\.com\/Pay|MerchantLogin|Robokassa\.js/i)
-assert.equal([...html.matchAll(/data-pay-button/g)].length >= 1, true)
+assert.match(html, /mailto:sp-sales\.rsh@yandex\.ru\?subject=/, 'на /magazin/ должна быть кнопка-письмо')
 assert.doesNotMatch(js, /localStorage|sessionStorage|document\.cookie|indexedDB|fetch\s*\(|XMLHttpRequest|sendBeacon|gtag|metrika/)
 assert.match(js, /#kak-kupit/)
+const base = ''
 
 const product = catalog.products.find((item) => item.id === 'konstruktor-cennikov')
 assert.ok(product, 'в каталоге нет konstruktor-cennikov')
@@ -115,4 +113,4 @@ assert.equal(idle.extra.getAttribute('aria-disabled'), 'true')
 assert.equal(idle.extra.getAttribute('tabindex'), '-1')
 assert.equal(idle.note.hidden, false)
 
-console.log('pay-link: ok (ссылка оплаты ещё не задана, кнопки ведут на #kak-kupit)')
+console.log('pay-link: ok (касса не включена: на /magazin/ нет кнопок оплаты, логика pay-link.js проверена)')

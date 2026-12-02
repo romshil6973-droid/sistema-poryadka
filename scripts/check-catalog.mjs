@@ -78,8 +78,27 @@ for (const [index, product] of products.entries()) {
     else {
       if (!action.href) fail('у «скоро» с action нет action.href')
       if (!action.label) fail('у «скоро» с action нет action.label')
-      if (action.href && !/^mailto:sp-sales\.rsh@yandex\.ru\?subject=[^&\s]+$/.test(action.href)) {
-        fail('action.href для «скоро» — только mailto:sp-sales.rsh@yandex.ru?subject=…')
+      if (action.href) {
+        const mailOk = /^mailto:sp-sales\.rsh@yandex\.ru\?subject=[^&\s]+$/.test(action.href)
+        const localOk = /^[a-z0-9][a-z0-9-]*\/$/.test(action.href)
+        if (!mailOk && !localOk) {
+          fail('action.href для «скоро» — mailto:sp-sales.rsh@yandex.ru?subject=… или относительная ссылка вида «папка/»')
+        } else if (localOk && !existsSync(join(root, action.href, 'index.html'))) {
+          fail(`action.href «${action.href}»: нет файла ${action.href}index.html`)
+        }
+      }
+    }
+  }
+  if (product.hidden !== true) {
+    if (!['magazin', 'kompanii'].includes(product.section)) fail('у карточки на витрине section — magazin или kompanii')
+    else {
+      const pagePath = join(root, product.section, 'index.html')
+      if (!existsSync(pagePath)) fail(`нет страницы раздела ${product.section}/index.html`)
+      else {
+        const pageHtml = readFileSync(pagePath, 'utf8').replaceAll('\u00a0', ' ')
+        if (!pageHtml.includes(product.name.split(' (')[0])) fail(`название не найдено на странице ${product.section}/`)
+        const firstPrice = typeof product.price === 'string' ? product.price.match(/\d[\d ]*\d? ₽/) : null
+        if (firstPrice && !pageHtml.includes(firstPrice[0])) fail(`цена «${firstPrice[0]}» не найдена на странице ${product.section}/`)
       }
     }
   }

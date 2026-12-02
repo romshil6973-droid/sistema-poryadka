@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Система Порядка</title>
+<meta name="description" content="Система Порядка: процессы, должности и ответственность в одной модели. Сейчас в разработке, в продажу ещё не поступила." />
+<link rel="canonical" href="https://romshil6973-droid.github.io/sistema-poryadka/orgstruktura/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:url" content="https://romshil6973-droid.github.io/sistema-poryadka/orgstruktura/" />
+<meta property="og:title" content="Система Порядка" />
+<meta property="og:description" content="Процессы, должности и ответственность в одной модели. Сейчас в разработке, в продажу ещё не поступила." />
+<meta property="og:image" content="https://romshil6973-droid.github.io/sistema-poryadka/assets/og-image.png" />
+<meta name="theme-color" content="#0B1321" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<style>
+
+  @font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("../assets/fonts/manrope-cyrillic-ext.woff2") format("woff2");
+    unicode-range: U+0460-052F, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  @font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("../assets/fonts/manrope-cyrillic.woff2") format("woff2");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  @font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("../assets/fonts/manrope-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* Тёмная стратегическая тема из брендбука: одна тема сознательно.
+     Сетка: узкая колонка текста + широкие «рабочие поверхности» с моделью компании. */
+  :root {
+    --navy: #0b1321;
+    --navy-raised: #111b2e;
+    --graphite: #1a1f2b;
+    --silver: #c7ccd3;
+    --steel: #355c8a;
+    --steel-light: #6f95cf;
+    --gold: #d4af7a;
+    --gold-light: #e2c292;
+    --text: #e4e7ec;
+    --muted: #9aa3b2;
+    --line: rgba(199, 204, 211, 0.14);
+    --line-strong: rgba(199, 204, 211, 0.24);
+    --paper: #f7f8fa;
+    --ink: #1a1f2b;
+    --ink-muted: #5b6575;
+    --ok: #2f7d5b;
+    --warning: #b8893f;
+    --critical: #b03a3a;
+    --font: "Manrope", "Segoe UI", system-ui, sans-serif;
+    --wrap: 1180px;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--text);
+    font: 400 16px/1.6 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; display: block; }
+  h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+
+  .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: 24px; }
+  @media (max-width: 560px) { .wrap { padding-inline: 16px; } }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+    font: 600 15px/1.2 var(--font);
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  }
+  .btn:hover { border-color: rgba(212, 175, 122, 0.6); }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 700; }
+  .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-1px); }
+  .btn small { font-weight: 500; opacity: 0.75; }
+
+  /* ---------- Шапка ---------- */
+  .top {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: rgba(11, 19, 33, 0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 175, 122, 0.18);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 34px; height: auto; }
+  .brand b { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #fff; line-height: 1.1; }
+  .brand span { display: block; font-size: 12px; color: var(--steel-light); line-height: 1.3; }
+  .nav { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: var(--muted); }
+  .nav a { text-decoration: none; }
+  .nav a:hover { color: var(--text); }
+  @media (max-width: 900px) {
+    .top .wrap { flex-wrap: wrap; }
+    .nav { flex: 1 1 220px; gap: 8px 16px; }
+  }
+
+  /* ---------- Разделы ---------- */
+  section { scroll-margin-top: 72px; }
+  @media (max-width: 900px) { section { scroll-margin-top: 168px; } }
+  .band { padding-block: 88px; border-top: 1px solid var(--line); }
+  .band.raised { background: var(--navy-raised); }
+  .section-head { max-width: 760px; display: grid; gap: 14px; }
+  .section-head h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.18; font-weight: 700; color: #fff; }
+  .section-head p:not(.eyebrow) { color: var(--muted); font-size: 17px; }
+  @media (max-width: 560px) { .band { padding-block: 64px; } }
+
+    .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+  .shot figcaption { font-size: 12px; color: var(--muted); padding: 10px 14px; background: var(--navy-raised); }
+  .tariff-flag {
+    justify-self: start;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(212, 175, 122, 0.18);
+    color: #f3e2c4;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--muted); }
+  .crumbs a { color: var(--gold); font-weight: 700; text-decoration: none; }
+  .crumbs a:hover { color: var(--gold-light); }
+
+  .subblock {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .subblock h3 { font-size: 22px; line-height: 1.25; color: #fff; }
+  .subblock p { max-width: 46em; color: var(--text); }
+  .subblock strong { color: #fff; }
+  .subblock a:not(.btn) { color: var(--gold); font-weight: 700; text-decoration: none; }
+  .subblock a:not(.btn):hover { color: var(--gold-light); }
+  .subblock .faq { margin-top: 4px; border-top: 0; }
+
+  footer { border-top: 1px solid rgba(212, 175, 122, 0.18); padding-block: 28px; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; align-items: center; }
+  footer .brand img { width: 24px; }
+  footer .legal-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  footer .legal-links a { color: var(--gold); text-decoration: none; }
+  footer .legal-links a:hover { color: var(--gold-light); }
+
+  .nav a[aria-current="page"] { color: #fff; font-weight: 700; }
+
+  /* ---------- Посадочная «Оргструктура»: только токены витрины ---------- */
+  .hero-solo { padding-block: 72px 56px; }
+  .hero-solo h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.08; font-weight: 800; color: #fff; margin-top: 18px; }
+  .hero-solo .lead { margin-top: 18px; font-size: 20px; color: var(--text); max-width: 34em; }
+  .status-line { margin-top: 22px; }
+  .hero-solo .actions { margin-top: 28px; }
+  .copy { display: grid; gap: 16px; max-width: 46em; }
+  .copy p { color: var(--text); font-size: 17px; }
+  .copy p.muted { color: var(--muted); }
+  .band h2.h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.18; font-weight: 700; color: #fff; }
+  .stack { display: grid; gap: 28px; }
+  .stack .eyebrow { margin-bottom: -10px; }
+
+  /* Заглушка ролика: ни плеера, ни файла */
+  .video-ph {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+    border-radius: 14px;
+    border: 1px dashed var(--line-strong);
+    background: var(--navy-raised);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  }
+  .video-ph b { font-size: clamp(22px, 3vw, 32px); color: #fff; letter-spacing: -0.02em; }
+  .ai-plaque {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(212, 175, 122, 0.18);
+    color: #f3e2c4;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .video-main { max-width: 960px; }
+
+  .reels { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .reel { display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .reel .video-ph { padding: 16px; gap: 10px; }
+  .reel .video-ph b { font-size: 18px; }
+  .reel h3 { font-size: 16px; line-height: 1.35; color: #fff; font-weight: 600; letter-spacing: -0.01em; }
+  .reel .ai-plaque { font-size: 12px; justify-self: start; }
+  @media (max-width: 900px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .reels { grid-template-columns: 1fr; } }
+
+  /* Заглушка кадра программы */
+  .shot-ph {
+    aspect-ratio: 1915 / 1033;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 8px;
+    padding: 24px;
+    text-align: center;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .shot-ph b { font-size: 18px; }
+  .shot-ph span { font-size: 13px; color: var(--ink-muted); }
+  .shot { max-width: 960px; margin: 0; }
+
+  /* Блок статуса и цены: всё в одной карточке */
+  .price-card {
+    margin-top: 28px;
+    max-width: 760px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    padding: 28px;
+    display: grid;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .price-card .status { font-size: 20px; font-weight: 700; color: #fff; }
+  .price-card .price-terms { color: var(--text); font-size: 17px; }
+  .price-card .price-terms strong { color: #fff; font-size: 22px; letter-spacing: -0.02em; }
+  .cta-card { max-width: 760px; border: 1px solid var(--line-strong); border-radius: 14px; padding: 28px; display: grid; gap: 16px; }
+  .cta-card .actions { margin-top: 4px; align-items: center; }
+  .cta-card .note-small { font-size: 13px; color: var(--muted); }
+  .cta-card a:not(.btn) { color: var(--gold); font-weight: 700; text-decoration: none; }
+  .cta-card a:not(.btn):hover { color: var(--gold-light); }
+  .price-card .btn { justify-self: start; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .doc-ph { max-width: 960px; display: grid; gap: 8px; padding: 24px; border-radius: 14px; border: 1px dashed var(--line-strong); background: var(--navy-raised); }
+  .doc-ph b { font-size: 20px; color: #fff; }
+  .shots-ph { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+  .shots-ph figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); }
+  .shots-ph figcaption { font-size: 13px; color: var(--muted); padding: 10px 14px; background: var(--navy-raised); }
+  @media (max-width: 760px) { .shots-ph { grid-template-columns: 1fr; } }
+  .btn { justify-content: center; text-align: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; }
+  .top-note { display: none; }
+  @media (max-width: 760px) {
+    .top .wrap { padding-block: 8px; }
+    .brand span { display: none; }
+    .brand img { width: 28px; }
+    .nav { flex: 1 1 100%; gap: 6px 16px; font-size: 13px; }
+    .top-cta { display: none; }
+    .hero-solo { padding-block: 40px 40px; }
+    .band { padding-block: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Система Порядка — наверх">
+      <img src="../assets/mark-3d.svg" alt="" width="34" height="37" />
+      <div><b>Система Порядка</b><span>Структура управления результатом</span></div>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="../">Все программы</a>
+      <a href="../kompanii/">Для компаний</a>
+      <a href="./" aria-current="page">Система Порядка</a>
+      <a href="#contact">Контакт</a>
+    </nav>
+    <a class="btn btn-gold top-cta" href="#consult">Консультация без обязательств</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero-solo">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="../">Система Порядка</a>
+        <span aria-hidden="true">→</span>
+        <a href="../kompanii/">Для компаний</a>
+        <span aria-hidden="true">→</span>
+        <span>Система Порядка</span>
+      </nav>
+      <p class="eyebrow" style="margin-top:22px">Программа «Оргструктура на основе бизнес-процессов»</p>
+      <h1>Система Порядка</h1>
+      <p class="lead">Чтобы бизнес не держался на звонке директора</p>
+      <p class="status-line"><span class="tariff-flag">Сейчас в разработке, в продажу ещё не поступила.</span></p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#consult">Консультация без обязательств</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="rolik">
+    <div class="wrap">
+      <div class="stack">
+        <div class="video-ph video-main" role="img" aria-label="Заглушка основного ролика-презентации"><b>Ролик скоро</b><p class="ai-plaque">Ведущий — ИИ-персонаж, не реальный человек</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band raised" id="zavyazka">
+    <div class="wrap">
+      <div class="copy">
+        <p>Условный пример. В 17:40 выясняется, что завтра товар не приедет. Закупки узнали об этом утром. Склад всё ещё ждёт машину. Менеджер по продажам уже подтвердил клиенту отгрузку.</p>
+        <p>Директор открывает общий чат. «Кто должен был предупредить склад?» В ответ — три версии. К вечеру поставку спасают. Через месяц директор снова открывает тот же чат.</p>
+        <p>Иногда такой вечер стоит пары часов руководителя. Иногда — срочной доставки, простоя и маржи по заказу. Если история повторяется, стоит посмотреть, как работа переходит от одного отдела к другому.</p>
+        <p>Для этого мы разрабатываем «Систему Порядка». Это приложение, в котором собственник и его команда могут описать процессы, распределить ответственность между должностями и связать всё это с оргструктурой, показателями и инструкциями.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="peredacha">
+    <div class="wrap">
+      <div class="stack">
+        <div class="section-head">
+          <h2>Где работа переходит из рук в руки</h2>
+        </div>
+        <div class="copy">
+          <p>На карте закупки можно пройти путь от потребности в товаре до приёмки. У процесса есть владелец, который отвечает за результат целиком. У каждого этапа — должность исполнителя, вход и результат, который нужен следующему участнику.</p>
+          <p>На обсуждении такой карты быстро появляются предметные вопросы. Почему и закупки, и склад вручную проверяют одну ведомость? Кто должен обновить дату поставки, если поставщик её сдвинул? Откуда продажи узнают, что клиенту уже можно обещать новый срок?</p>
+        </div>
+        <figure class="shot">
+          <div class="shot-ph" role="img" aria-label="Заглушка кадра программы: Карта процесса «Закупка товара», этапы 03–05"><b>Кадр программы</b><span>Карта процесса «Закупка товара», этапы 03–05</span></div>
+          <figcaption>Условный пример. Компания вымышленная («Образец»). Фрагмент карты «Закупка товара», построенной в программе на условных данных. Заведующая магазином согласует заказ поставщика, результат — счёт. Этот счёт становится входом для оплаты, за которую отвечает бухгалтер.</figcaption>
+        </figure>
+        <div class="copy">
+          <p>Ответы команда фиксирует прямо в модели. Когда компания открывает склад, создаёт отдел или передаёт функцию другому подразделению, руководитель может проверить, кто возьмёт на себя каждый этап. Так проще заметить, что одна работа закреплена дважды, а другая осталась без исполнителя.</p>
+        </div>
+        <figure class="shot">
+          <div class="shot-ph" role="img" aria-label="Заглушка кадра программы: Сохранённая карта «Закупка товара»"><b>Кадр программы</b><span>Сохранённая карта «Закупка товара»</span></div>
+          <figcaption>Условный пример. Компания вымышленная («Образец»). Сохранённая карта закупки. Описанный процесс можно выгрузить в Excel и сверить изменения перед их применением.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band raised" id="odno-prilozhenie">
+    <div class="wrap">
+      <div class="stack">
+        <div class="section-head">
+          <h2>Почему всё собрано в одном приложении</h2>
+        </div>
+        <div class="copy">
+          <p>Оргструктура показывает, кто кому подчиняется. Карта процесса — как отделы работают вместе. В карточке должности видно, какие этапы она выполняет, какого результата от неё ждут и как его оценивают. Эти сведения используются при подготовке должностной инструкции. Утверждённую версию можно выпустить в Word и PDF.</p>
+        </div>
+        <figure class="shot">
+          <div class="shot-ph" role="img" aria-label="Заглушка кадра программы: Реестр должностей"><b>Кадр программы</b><span>Реестр должностей</span></div>
+          <figcaption>Условный пример. Компания вымышленная («Образец»). Реестр должностей, которые появились при описании бизнес-процессов. В карточке каждой должности можно назначить подразделение и непосредственного руководителя.</figcaption>
+        </figure>
+        <div class="copy">
+          <p>Допустим, подтверждение даты поставки теперь ведёт логист. Руководитель может открыть нужный этап, посмотреть участие этой должности в других процессах и понять, какие договорённости пора пересмотреть. Встроенная проверка покажет, если у действующего процесса не назначен владелец или у этапа нет действующего исполнителя.</p>
+          <p>Можно начать с закупки, затем добавить приёмку или отгрузку и связать процессы между собой. Так модель растёт по мере работы команды.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="roliki">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Короткие ролики</h2>
+      </div>
+      <div class="reels">
+          <div class="reel">
+            <div class="video-ph" role="img" aria-label="Заглушка ролика: Разрыв: задача упала между людьми"><b>Ролик скоро</b></div>
+            <h3>Разрыв: задача упала между людьми</h3>
+            <p class="ai-plaque">Ведущий — ИИ-персонаж, не реальный человек</p>
+          </div>
+          <div class="reel">
+            <div class="video-ph" role="img" aria-label="Заглушка ролика: Дубль: двое делают одно и то же"><b>Ролик скоро</b></div>
+            <h3>Дубль: двое делают одно и то же</h3>
+            <p class="ai-plaque">Ведущий — ИИ-персонаж, не реальный человек</p>
+          </div>
+          <div class="reel">
+            <div class="video-ph" role="img" aria-label="Заглушка ролика: Мёртвые инструкции: написаны, но не работают"><b>Ролик скоро</b></div>
+            <h3>Мёртвые инструкции: написаны, но не работают</h3>
+            <p class="ai-plaque">Ведущий — ИИ-персонаж, не реальный человек</p>
+          </div>
+          <div class="reel">
+            <div class="video-ph" role="img" aria-label="Заглушка ролика: Всё держится на собственнике"><b>Ролик скоро</b></div>
+            <h3>Всё держится на собственнике</h3>
+            <p class="ai-plaque">Ведущий — ИИ-персонаж, не реальный человек</p>
+          </div>
+          <div class="reel">
+            <div class="video-ph" role="img" aria-label="Заглушка ролика: «У нас уже есть таблица»"><b>Ролик скоро</b></div>
+            <h3>«У нас уже есть таблица»</h3>
+            <p class="ai-plaque">Ведущий — ИИ-персонаж, не реальный человек</p>
+          </div>
+          <div class="reel">
+            <div class="video-ph" role="img" aria-label="Заглушка ролика: Возражение «это бюрократия»"><b>Ролик скоро</b></div>
+            <h3>Возражение «это бюрократия»</h3>
+            <p class="ai-plaque">Ведущий — ИИ-персонаж, не реальный человек</p>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band raised" id="otkuda">
+    <div class="wrap">
+      <div class="stack">
+        <div class="section-head">
+          <h2>Откуда взялась Система Порядка</h2>
+        </div>
+        <div class="copy">
+          <p>Кропотливая часть описания процессов — удержать все связи. У каждого отдела своя зона ответственности, а заказ клиента проходит сразу через несколько подразделений. Когда компания растёт или перестраивается, сверять эти связи по переписке, схемам и отдельным инструкциям становится всё труднее. Из этой практической задачи и выросла «Система Порядка».</p>
+          <p>Разработка ведётся с августа 2026 года. В локальном тестовом сценарии на условных данных (не у клиента) отрабатываем путь от описания закупки до проекта должностных инструкций. Установку, обновление и восстановление ещё подтверждаем. Такие сценарии позволяют дорабатывать продукт по всей цепочке, от первой карты до результата, которым может пользоваться команда.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sboi">
+    <div class="wrap">
+      <div class="stack">
+        <div class="section-head">
+          <h2>Сколько стоит один сбой</h2>
+        </div>
+        <div class="copy">
+          <p>Чтобы оценить, нужна ли программа, посчитайте на своих цифрах: сколько стоила последняя сорванная отгрузка — срочная доставка, простой, переделка. Программа не гарантирует, что сбоев не будет: она помогает заранее увидеть, кто за что отвечает. А повторяющиеся мелкие сбои руководитель оплачивает своим временем каждую неделю.</p>
+          <p>Бухгалтерская программа упрощает работу бухгалтеру, но бухгалтер всё равно должен знать учёт. Excel помогает считать, но формулу нужно проверить. Word помогает подготовить документ, но за его содержание отвечает автор. С «Системой Порядка» так же. Команде предстоит разобраться в процессах, договориться об ответственности и поддерживать договорённости в актуальном состоянии. Приложение помогает собрать всё в одном месте, связать и проверить.</p>
+          <p>Названия сторонних программ упомянуты только для примера. Связи с их правообладателями нет.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="prezentaciya">
+    <div class="wrap">
+      <div class="doc-ph"><b>Презентация (PDF) скоро</b></div>
+    </div>
+  </section>
+
+  <section class="band raised" id="skriny">
+    <div class="wrap">
+      <div class="section-head"><h2>Кадры программы</h2></div>
+      <div class="shots-ph" style="margin-top:28px">
+        <figure><div class="shot-ph"><b>Кадр скоро</b><span>Условный пример. Компания вымышленная («Образец»).</span></div><figcaption>Кадр программы</figcaption></figure>
+        <figure><div class="shot-ph"><b>Кадр скоро</b><span>Условный пример. Компания вымышленная («Образец»).</span></div><figcaption>Кадр программы</figcaption></figure>
+        <figure><div class="shot-ph"><b>Кадр скоро</b><span>Условный пример. Компания вымышленная («Образец»).</span></div><figcaption>Кадр программы</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="band" id="price">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Статус и цена</h2>
+      </div>
+      <div class="price-card">
+        <p class="status">Сейчас в разработке, в продажу ещё не поступила.</p>
+        <p class="price-terms">Ориентир по цене: <strong>99 000 ₽</strong>, НДС не облагается. Продавец применяет налог на профессиональный доход и не является плательщиком НДС. Это не оферта и не предложение купить. Цена может измениться, купить сейчас нельзя.</p>
+        <p class="note-small" style="color:var(--muted);font-size:14px">Программа «Оргструктура на основе бизнес-процессов».</p>
+        <a class="btn btn-gold" href="#consult">Консультация без обязательств</a>
+        <p class="note-small" style="color:var(--muted);font-size:14px">Ищете программу «Оргструктура» для схемы подчинения? Это отдельная программа — <a href="../shema-podchineniya/" style="color:var(--gold);font-weight:700;text-decoration:none">страница программы «Оргструктура»</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band raised" id="consult">
+    <div class="wrap">
+      <div class="cta-card" id="contact">
+        <h2 class="h2">Хотите увидеть, как это работает?</h2>
+        <div class="copy">
+          <p>Напишите нам: sp-sales.rsh@yandex.ru. Назовите один процесс, который слишком часто заканчивается звонком директору.</p>
+          <p>На демонстрации разберём его от первого шага до результата и покажем, как закрепить ответственность там, где сегодня приходится вмешиваться вручную. Демонстрация проводится на условных данных.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="mailto:sp-sales.rsh@yandex.ru?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B1%D0%B5%D0%B7%20%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%20%E2%80%94%20%D0%9E%D1%80%D0%B3%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D0%BD%D0%B0%20%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B5%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D0%B2">Консультация без обязательств</a>
+          <a href="mailto:sp-sales.rsh@yandex.ru">sp-sales.rsh@yandex.ru</a>
+        </div>
+        <p class="note-small">Это приглашение на разговор о программе, не заказная услуга, не заявка на покупку и не оплата.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../assets/mark-flat.svg" alt="" width="24" height="26" /><div><b>Система Порядка</b></div></a>
+    <a href="mailto:sp-sales.rsh@yandex.ru">sp-sales.rsh@yandex.ru</a>
+    <a href="https://romshil6973-droid.github.io/sistema-poryadka/">Сайт</a>
+    <nav class="legal-links" aria-label="Документы">
+      <a href="../oferta/">Оферта</a>
+      <a href="../privacy/">Политика конфиденциальности</a>
+    </nav>
+    <span>© 2026 Система Порядка</span>
+  </div>
+</footer>
+
+</body>
+</html>
