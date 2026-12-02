@@ -132,24 +132,26 @@
   footer .legal-links a[aria-current="page"] { color: #fff; font-weight: 700; }
   footer a:hover { color: var(--text); }
   footer .legal-links a:hover { color: var(--gold-light); }
+  @media (max-width: 760px) {
+    .top .wrap { padding-block: 8px; }
+    .brand span { display: none; }
+    .brand img { width: 28px; }
+    .nav { flex: 1 1 100%; gap: 6px 16px; font-size: 13px; }
+  }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../" aria-label="Система Порядка — на главную">
+    <a class="brand" href="../" aria-label="Система Порядка">
       <img src="../assets/mark-3d.svg" alt="" width="34" height="37" />
       <div><b>Система Порядка</b><span>Структура управления результатом</span></div>
     </a>
     <nav class="nav" aria-label="Разделы">
-      <a href="../#problem">Проблема</a>
-      <a href="../#orgstruktura">Оргструктура</a>
-      <a href="../#offer">Ранний доступ</a>
-      <a href="../#products">Продукты</a>
-      <a href="../magazin/">Для магазина</a>
+      <a href="../magazin/">Для магазинов</a>
+      <a href="../kompanii/">Для компаний</a>
       <a href="../#contact">Контакт</a>
     </nav>
-    <a class="btn btn-gold" href="../#orgstruktura">К «Оргструктуре»</a>
   </div>
 </header>
 <main id="top">
