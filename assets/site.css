@@ -170,6 +170,15 @@ section { scroll-margin-top: 72px; }
 .cta-card a:not(.btn) { color: var(--gold); font-weight: 700; text-decoration: none; }
 .footnote { margin-top: 28px; font-size: 14px; line-height: 1.5; color: var(--text); max-width: 46em; }
 
+.kejsy-list { display: grid; gap: 16px; max-width: 760px; margin-top: 28px; }
+.kejs-card { border: 1px solid var(--line-strong); border-radius: 14px; padding: 28px; display: grid; gap: 12px; background: rgba(255,255,255,0.03); }
+@media (max-width: 560px) { .kejs-card { padding: 20px; } }
+.kejs-card h3 { font-size: 22px; line-height: 1.25; color: #fff; margin: 0; }
+.kejs-card p { margin: 0; color: var(--text); font-size: 17px; max-width: 46em; }
+.kejs-links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; }
+.kejs-links a { color: var(--gold); font-weight: 700; text-decoration: none; }
+.kejs-links a:hover { color: var(--gold-light); }
+
 .contact-card { margin-top: 28px; max-width: 760px; border: 1px solid var(--line-strong); border-radius: 14px; padding: 28px; display: grid; gap: 16px; background: rgba(255,255,255,0.03); }
 .contact-card dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; }
 .contact-card dt { color: var(--muted); }
