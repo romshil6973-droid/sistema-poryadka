@@ -19,7 +19,7 @@
       "page": "https://romshil6973-droid.github.io/sistema-poryadka/magazin/#konstruktor-cennikov",
       "action": {
         "label": "Купить за 1 490 ₽",
-        "href": "https://link.payform.ru/?paymentLinkId=d5e89871-6e18-461d-b1d2-048648389495"
+        "href": "https://functions.yandexcloud.net/d4emimte5kcgk7rjs7ki?action=pay"
       },
       "kind": "paid",
       "price": "1 490 ₽",
