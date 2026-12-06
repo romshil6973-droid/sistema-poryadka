@@ -16,7 +16,7 @@
       "markLabel": "КЦ",
       "accent": "#6f95cf",
       "meta": "Windows 10 и 11 · версия 1.4.0",
-      "page": "https://romshil6973-droid.github.io/sistema-poryadka/magazin/#konstruktor-cennikov",
+      "page": "https://romshil6973-droid.github.io/sistema-poryadka/cenniki/",
       "action": {
         "label": "Купить за 1 490 ₽",
         "href": "https://functions.yandexcloud.net/d4emimte5kcgk7rjs7ki?action=pay"
@@ -88,7 +88,8 @@
       },
       "kind": "paid",
       "page": "https://romshil6973-droid.github.io/sistema-poryadka/magazin/#kofus",
-      "section": "magazin"
+      "section": "magazin",
+      "hidden": true
     },
     {
       "id": "workday-monitor",
