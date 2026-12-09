@@ -504,6 +504,8 @@
     max-width: 46em;
   }
   #pay-success[hidden] { display: none !important; }
+  #pay-success-kc, #pay-success-kalk { display: grid; gap: inherit; }
+  #pay-success [hidden] { display: none !important; }
   #pay-success p { margin: 0; color: var(--text); }
   #pay-success .btn-download { font-size: 18px; padding: 14px 22px; justify-self: start; }
 
@@ -622,6 +624,7 @@
     <div class="wrap">
       <div id="pay-success" hidden>
         <p><strong>Платёж оформлен. Заказ № RK-<span id="pay-success-inv"></span>.</strong></p>
+        <div id="pay-success-kc">
         <p>«Конструктор ценников» 1.4.0, простая (неисключительная) лицензия на 1 компьютер, 1 490 ₽.</p>
         <p>Когда платёжный сервис подтвердит оплату, мы отправим лицензионный ключ на e-mail, который вы указали при оплате. Как правило, письмо приходит в течение нескольких минут, но не позднее 72 часов с момента поступления оплаты. Проверьте папку «Спам».</p>
         <p>Если письма с ключом нет через 72 часа, напишите на <a href="mailto:sp-sales.rsh@yandex.ru">sp-sales.rsh@yandex.ru</a> и укажите номер заказа.</p>
@@ -630,6 +633,17 @@
         <a class="btn btn-gold btn-download" href="https://github.com/romshil6973-droid/sistema-poryadka/releases/download/kc-1.4.0/Konstruktor-cennikov-1.4.0-setup.exe">Скачать установщик 1.4.0 (Windows 10 и 11)</a>
         <p>Для работы нужен ключ из письма. После установки введите ключ из письма.</p>
         <p>Если Windows покажет окно «Система Windows защитила ваш компьютер», нажмите «Подробнее», затем «Выполнить в любом случае» — так Windows предупреждает о программах без цифровой подписи.</p>
+        </div>
+        <div id="pay-success-kalk" hidden>
+        <p>«Калькулятор магазина» 1.0.0, простая (неисключительная) лицензия на 1 компьютер, 990 ₽.</p>
+        <p>Когда платёжный сервис подтвердит оплату, мы отправим письмо на e-mail, который вы указали при оплате: в нём ссылка на установщик и файл ключа во вложении. Как правило, письмо приходит в течение нескольких минут, но не позднее 72 часов с момента поступления оплаты. Проверьте папку «Спам».</p>
+        <p>Если письма с ключом нет через 72 часа, напишите на <a href="mailto:sp-sales.rsh@yandex.ru">sp-sales.rsh@yandex.ru</a> и укажите номер заказа.</p>
+        <p>Чек налога на профессиональный доход направляется вам в электронном виде. Если чек не пришёл, напишите на <a href="mailto:sp-sales.rsh@yandex.ru">sp-sales.rsh@yandex.ru</a> — пришлём повторно.</p>
+        <p>Возврат, вопросы и претензии — на <a href="mailto:sp-sales.rsh@yandex.ru">sp-sales.rsh@yandex.ru</a>. Условия: <a href="../oferta/">оферта, ред. 10.12.2026</a> · <a href="../privacy/">политика конфиденциальности</a>.</p>
+        <a class="btn btn-gold btn-download" href="https://github.com/romshil6973-droid/sistema-poryadka/releases/download/kalk-1.0.0/Kalkulyator-magazina-1.0.0-setup.exe">Скачать установщик 1.0.0 (Windows 10 и 11)</a>
+        <p>Windows покажет окно «Система Windows защитила ваш компьютер»: нажмите «Подробнее», затем «Выполнить в любом случае» — у программы нет платной подписи издателя.</p>
+        <p>После установки откройте файл ключа из письма двойным щелчком. Копировать ничего не нужно.</p>
+        </div>
       </div>
       <nav class="crumbs" aria-label="Хлебные крошки">
         <a href="../">Система Порядка</a>
@@ -862,7 +876,7 @@
         <p>«Калькулятор магазина» — отдельная программа «Системы Порядка» для тех, кто открывает розничную точку или пересчитывает уже работающую. Считает по вашим цифрам ежемесячную прибыль розничного магазина, средний чек и срок возврата стартовых вложений. Расчёт можно сохранить и выгрузить в Excel. Работает на вашем компьютере.</p>
       </div>
       <div class="status-row">
-        <span class="chip chip-soon">Ожидается</span>
+        <span class="chip chip-paid">В продаже</span>
       </div>
       <p class="footnote">Windows 10 и 11 · одна лицензия на один компьютер · поддержки и новых версий нет · расчёт справочный</p>
       <div class="subblock">
@@ -905,7 +919,17 @@
         </ul>
       </div>
       <div class="actions">
-        <a class="btn" href="mailto:sp-sales.rsh@yandex.ru?subject=%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D0%B0%20%E2%80%94%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D1%82%D0%B5%20%D0%BE%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%B5">Сообщить о запуске</a>
+        <a class="btn btn-gold" href="https://functions.yandexcloud.net/d4emimte5kcgk7rjs7ki?action=pay&amp;product=KALK">Купить за 990 ₽</a>
+        <a class="btn" href="mailto:sp-sales.rsh@yandex.ru?subject=%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D0%B0%20%E2%80%94%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81">Написать на почту</a>
+      </div>
+      <p>Оплачивая, вы принимаете <a href="../oferta/">оферту</a> (ред. 10.12.2026). Оплата онлайн через Robokassa банковской картой; другие способы — на странице оплаты, если они там доступны.</p>
+      <div class="subblock" id="kalk-ustanovka">
+        <h3>Уже купили? Скачать установщик</h3>
+        <p>Если вы уже купили «Калькулятор магазина», скачайте установщик здесь. Ключ — файл во вложении письма.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://github.com/romshil6973-droid/sistema-poryadka/releases/download/kalk-1.0.0/Kalkulyator-magazina-1.0.0-setup.exe">Скачать установщик 1.0.0 (Windows 10 и 11)</a>
+        </div>
+        <p>Если Windows покажет окно «Система Windows защитила ваш компьютер», нажмите «Подробнее», затем «Выполнить в любом случае». После установки откройте файл ключа из письма двойным щелчком или нажмите в программе «Открыть файл ключа».</p>
       </div>
     </div>
   </section>
@@ -1007,6 +1031,12 @@
   if (!/^\d+$/.test(inv)) return;
   if (sum == null || !/^\d+(\.\d+)?$/.test(String(sum))) return;
   invEl.textContent = inv;
+  var kalk = params.get('Shp_product') === 'KALK' || (params.get('Shp_product') == null && Number(sum) === 990);
+  if (kalk) {
+    var kc = document.getElementById('pay-success-kc');
+    var kk = document.getElementById('pay-success-kalk');
+    if (kc && kk) { kc.setAttribute('hidden', ''); kk.removeAttribute('hidden'); }
+  }
   box.removeAttribute('hidden');
 })();
 </script>
