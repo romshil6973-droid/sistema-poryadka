@@ -29,7 +29,7 @@
       "id": "kalkulyator-magazina",
       "name": "Калькулятор магазина",
       "kind": "paid",
-      "price": "990 ₽ за компьютер",
+      "price": "1 490 ₽ за компьютер",
       "status": "available",
       "tagline": "Средний чек, прибыль и срок возврата вложений",
       "description": "Отдельная программа для розничной точки: вводите расходы, выручку, наценку и число продаж — получаете средний чек, прибыль в месяц и срок возврата вложений. Расчёт сохраняется и выгружается в Excel. Работает на вашем компьютере.",
@@ -44,7 +44,7 @@
       "accent": "#d4af7a",
       "page": "https://romshil6973-droid.github.io/sistema-poryadka/magazin/#kalkulyator-magazina",
       "action": {
-        "label": "Купить за 990 ₽",
+        "label": "Купить за 1 490 ₽",
         "href": "https://functions.yandexcloud.net/d4emimte5kcgk7rjs7ki?action=pay&product=KALK"
       },
       "section": "magazin"
