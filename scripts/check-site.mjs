@@ -34,7 +34,15 @@ for (const file of files) {
   // запрещённое
   if (/<form[\s>]/i.test(html)) fail('есть <form>')
   if (/\btel:/i.test(html)) fail('есть ссылка tel:')
-  if (/mc\.yandex|metrika|googletagmanager|gtag\(|google-analytics/i.test(html)) fail('есть счётчик посещений')
+  // Яндекс Метрика 115230286 — только через общий локальный assets/metrika.js (грузит счётчик после «Принять»).
+  // Разрешена ровно одна такая строка перед </body>; любой другой код счётчика в HTML — ошибка.
+  const metrikaTag = `<script src="${'../'.repeat(rel.split('/').length - 1)}assets/metrika.js" defer></script>`
+  const metrikaCount = html.split(metrikaTag).length - 1
+  if (metrikaCount !== 1) fail(`нет ровно одного подключения ${metrikaTag} (найдено ${metrikaCount})`)
+  if (!html.includes(`${metrikaTag}\n</body>`)) fail('assets/metrika.js подключён не перед </body>')
+  const htmlNoMetrika = html.split(metrikaTag).join('')
+  if (/mc\.yandex|metrika|googletagmanager|gtag\(|google-analytics|webvisor/i.test(htmlNoMetrika)) fail('есть счётчик посещений')
+  if (/<iframe[\s>]/i.test(html)) fail('есть <iframe>')
   for (const m of html.matchAll(/<script[^>]*\ssrc="([^"]+)"/gi)) {
     if (/^https?:|^\/\//.test(m[1])) fail(`внешний скрипт ${m[1]}`)
   }
@@ -63,6 +71,34 @@ for (const file of files) {
         else errors.push(msg)
       }
     }
+  }
+}
+
+// общий скрипт Метрики: согласованный счётчик, загрузка только после согласия
+{
+  const mf = join(root, 'assets', 'metrika.js')
+  if (!existsSync(mf)) errors.push('assets/metrika.js: файла нет')
+  else {
+    const js = readFileSync(mf, 'utf8')
+    const need = [
+      [/var COUNTER = 115230286\b/, 'нет номера счётчика 115230286'],
+      [/mc\.yandex\.ru\/metrika\/tag\.js/, 'нет адреса tag.js'],
+      [/choice === 'accepted'\) \{ loadMetrika\(\); return/, 'счётчик не привязан к согласию «accepted»'],
+      [/saveChoice\('accepted'\); hideBanner\(\); loadMetrika\(\)/, 'счётчик не грузится по кнопке «Принять»'],
+      [/webvisor: true/, 'нет webvisor: true'],
+      [/url: cleanUrl\(location\.href\)/, 'в Метрику передаётся неочищенный адрес'],
+      [/'reachGoal', 'click_buy'/, 'нет цели click_buy'],
+      [/localStorage/, 'выбор не хранится в localStorage'],
+      [/'Принять'/, 'нет кнопки «Принять»'],
+      [/'Отклонить'/, 'нет кнопки «Отклонить»'],
+    ]
+    for (const [re, msg] of need) if (!re.test(js)) errors.push(`assets/metrika.js: ${msg}`)
+    const loads = [...js.matchAll(/loadMetrika\(\)/g)].length
+    if (loads !== 3) errors.push(`assets/metrika.js: loadMetrika вызывается ${loads - 1} раз(а), ожидается 2 (после «Принять» и при сохранённом «accepted»)`)
+    const urls = [...js.matchAll(/https?:\/\/[^'"\s)]+/g)].map((m) => m[0])
+    for (const u of urls) if (u !== 'https://mc.yandex.ru/metrika/tag.js') errors.push(`assets/metrika.js: посторонний внешний адрес ${u}`)
+    if (/document\.write|<iframe|\beval\(/i.test(js)) errors.push('assets/metrika.js: document.write, iframe или eval')
+    if (/ym\(\s*\d{6,}/.test(js)) errors.push('assets/metrika.js: номер счётчика вписан напрямую, ожидается COUNTER')
   }
 }
 
