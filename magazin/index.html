@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Программа для печати ценников | Система Порядка</title>
-<meta name="description" content="Программа для печати ценников на листах A4 из Excel. Версия 1.4.0, вкладки «Продукты» и «Промтовары». Офлайн, Windows 10 и 11. Лицензия 1 490 ₽." />
+<title>Программы для Windows: ценники, расчёты и оргструктура | Система Порядка</title>
+<meta name="description" content="Программы «Системы Порядка» для Windows: создание и печать ценников на листах A4, расчёт прибыли магазина, финансовая модель бизнеса и схема подчинения. Покупка на Яндекс Маркете." />
 <link rel="canonical" href="https://romshil6973-droid.github.io/sistema-poryadka/magazin/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ru_RU" />
 <meta property="og:url" content="https://romshil6973-droid.github.io/sistema-poryadka/magazin/" />
-<meta property="og:title" content="Программа для печати ценников | Система Порядка" />
-<meta property="og:description" content="Программа для печати ценников на листах A4 из Excel. Версия 1.4.0, вкладки «Продукты» и «Промтовары». Офлайн, Windows 10 и 11. Лицензия 1 490 ₽." />
+<meta property="og:title" content="Программы для Windows: ценники, расчёты и оргструктура | Система Порядка" />
+<meta property="og:description" content="Программы «Системы Порядка» для Windows: создание и печать ценников на листах A4, расчёт прибыли магазина, финансовая модель бизнеса и схема подчинения. Покупка на Яндекс Маркете." />
 <meta property="og:image" content="https://romshil6973-droid.github.io/sistema-poryadka/assets/og-image.png" />
 <meta name="theme-color" content="#0B1321" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
@@ -403,13 +403,13 @@
   .chip-paid { color: var(--steel-light); }
   .chip-soon { color: color-mix(in srgb, var(--accent, var(--steel-light)) 62%, #fff); }
   .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
-  /* Кофус: предупреждение Windows до оплаты */
-  .kofus-warn { border: 2px solid var(--gold); border-radius: 10px; padding: 18px 20px; background: rgba(212, 175, 122, 0.08); }
-  .kofus-warn h3 { color: var(--gold); }
-  .kofus-warn img { width: 100%; max-width: 760px; height: auto; border-radius: 8px; background: #fff; }
-  .kofus-warn-do { font-size: 18px; }
-  .kofus-warn-note { font-size: 14px; color: var(--muted); }
-  .kofus-shot { width: 100%; max-width: 980px; height: auto; border-radius: 10px; border: 1px solid var(--line-strong); }
+  /* Калькулятор бизнес-плана: предупреждение Windows до оплаты */
+  .kbp-warn { border: 2px solid var(--gold); border-radius: 10px; padding: 18px 20px; background: rgba(212, 175, 122, 0.08); }
+  .kbp-warn h3 { color: var(--gold); }
+  .kbp-warn img { width: 100%; max-width: 760px; height: auto; border-radius: 8px; background: #fff; }
+  .kbp-warn-do { font-size: 18px; }
+  .kbp-warn-note { font-size: 14px; color: var(--muted); }
+  .kbp-shot { width: 100%; max-width: 980px; height: auto; border-radius: 10px; border: 1px solid var(--line-strong); }
 
   /* Тарифы раннего доступа */
   .tariffs { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -599,6 +599,25 @@
     .nav { flex: 1 1 100%; gap: 6px 16px; font-size: 13px; }
   }
   .status-row .chip { align-self: center; }
+
+  .shop-overview { padding-block: 24px 56px; }
+  .shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .shop-card { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 20px; min-width: 0; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--navy-raised); }
+  .shop-card h2 { font-size: 21px; line-height: 1.25; color: #fff; }
+  .shop-card h2 a { text-decoration: none; }
+  .shop-card p { color: var(--muted); font-size: 15px; flex: 1; }
+  .shop-meta { color: var(--muted); font-size: 13px; }
+  .shop-price { color: #fff; font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .shop-card .btn { justify-content: center; text-align: center; padding-inline: 10px; font-size: 14px; white-space: normal; }
+  .shop-more { color: var(--gold); text-align: center; font-size: 14px; text-decoration: none; }
+  .shop-store { margin-top: 18px; }
+  .shop-overview .footnote a { color: var(--gold); }
+  .status-row .kbp-version { margin: 0; }
+  footer .wrap a:not(.brand) { text-decoration: none; }
+  @media (max-width: 1100px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .shop-grid { grid-template-columns: minmax(0, 1fr); } }
+  .status-row { margin-block: 16px; }
+  .page-intro .lead + p { margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -612,8 +631,9 @@
     <nav class="nav" aria-label="Разделы">
       <a href="../">Все программы</a>
       <a href="../cenniki/">Ценники</a>
-      <a href="#kalkulyator-magazina">Калькулятор</a>
-      <a href="#kofus">Кофус</a>
+      <a href="#kalkulyator-magazina">Калькулятор магазина</a>
+      <a href="#kalkulyator-biznes-plana">Калькулятор бизнес-плана</a>
+      <a href="#orgstruktura">Оргструктура 2.0</a>
       <a href="#kontakt">Контакт</a>
     </nav>
   </div>
@@ -650,9 +670,53 @@
         <span aria-hidden="true">→</span>
         <span>Для магазинов</span>
       </nav>
-      <h1>Программы для розничного магазина</h1>
-      <p class="lead">«Конструктор ценников» 1.4.0: одно приложение с вкладками «Продукты» и «Промтовары». Печать на листах A4, плакат «Акция A4». Офлайн, Windows 10 и 11, без прав администратора.</p>
+      <h1>Программы для магазина и бизнеса</h1>
+      <p class="lead">Четыре программы «Системы Порядка» для Windows: печать ценников, расчёт прибыли магазина, финансовая модель бизнеса и схема подчинения сотрудников.</p>
       <p>Напишите на <a href="mailto:sp-sales.rsh@yandex.ru?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D0%BE%D1%80%20%D1%86%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%20%E2%80%94%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81">sp-sales.rsh@yandex.ru</a>.</p>
+    </div>
+  </section>
+
+
+  <section class="shop-overview" id="vse-programmy" aria-label="Все четыре программы">
+    <div class="wrap">
+      <div class="shop-grid">
+        <article class="shop-card">
+          <div class="shop-meta">Версия 1.4.0 · Windows</div>
+          <h2><a href="#konstruktor-cennikov">Конструктор ценников</a></h2>
+          <p>Создание ценников вручную или из Excel и печать на листах A4.</p>
+          <div class="shop-price">1&nbsp;490&nbsp;₽</div>
+          <a class="btn btn-gold" href="https://market.yandex.ru/card/programma-dlya-pechati-tsennikov-iz-excel-sistema-poryadka-konstruktor-tsennikov-listy-a4-dlya-windows/260476552390475776?businessId=217150092" aria-label="Купить на Яндекс Маркете — Конструктор ценников">Купить на Яндекс Маркете</a>
+          <a class="shop-more" href="#konstruktor-cennikov">Подробнее о программе</a>
+        </article>
+        <article class="shop-card">
+          <div class="shop-meta">Версия 1.0.0 · Windows</div>
+          <h2><a href="#kalkulyator-magazina">Калькулятор магазина</a></h2>
+          <p>Расчёт прибыли, наценки, среднего чека и срока возврата вложений.</p>
+          <div class="shop-price">1&nbsp;490&nbsp;₽</div>
+          <a class="btn btn-gold" href="https://market.yandex.ru/card/programma-dlya-rascheta-pribyli-magazina-sistema-poryadka-kalkulyator-magazina-sredniy-chek-okupayemost-dlya-windows/260476925448654848?businessId=217150092" aria-label="Купить на Яндекс Маркете — Калькулятор магазина">Купить на Яндекс Маркете</a>
+          <a class="shop-more" href="#kalkulyator-magazina">Подробнее о программе</a>
+        </article>
+        <article class="shop-card">
+          <div class="shop-meta">Версия 2.0 · Windows</div>
+          <h2><a href="#orgstruktura">Оргструктура 2.0</a></h2>
+          <p>Схема подчинения сотрудников или подразделений и печать на листах А4.</p>
+          <div class="shop-price">1&nbsp;490&nbsp;₽</div>
+          <a class="btn btn-gold" href="https://market.yandex.ru/card/programma-dlya-postroyeniya-orgstruktury-sistema-poryadka-orgstruktura-20-konstruktor-skhemy-podchineniya-dlya-windows/260463234959380480?businessId=217150092" aria-label="Купить на Яндекс Маркете — Оргструктура 2.0">Купить на Яндекс Маркете</a>
+          <a class="shop-more" href="#orgstruktura">Подробнее о программе</a>
+        </article>
+        <article class="shop-card">
+          <div class="shop-meta">Версия 1.0.0 · Windows</div>
+          <h2><a href="#kalkulyator-biznes-plana">Калькулятор бизнес-плана</a></h2>
+          <p>Расчёт финансовой модели бизнеса до вложений. Текстовый бизнес-план программа не составляет.</p>
+          <div class="shop-price">4 990 ₽</div>
+          <a class="btn btn-gold" href="https://market.yandex.ru/card/programma-dlya-rascheta-biznes-idei-sistema-poryadka-kalkulyator-biznes-plana-finansovaya-model-okupayemost-dlya-windows/263630923651448832?businessId=217150092" aria-label="Купить на Яндекс Маркете — Калькулятор бизнес-плана">Купить на Яндекс Маркете</a>
+          <a class="shop-more" href="#kalkulyator-biznes-plana">Подробнее о программе</a>
+        </article>
+      </div>
+      <p class="footnote">Цена покупки на Яндекс Маркете определяется на странице Маркета и может отличаться от цены на этом сайте. Условия выдачи и возврата при покупке на Маркете — в <a href="../oferta/">оферте</a> (п. 3.6).</p>
+      <div class="actions shop-store">
+        <a class="btn" href="https://market.yandex.ru/business--sistema-poriadka/217150092">Все программы на Яндекс Маркете</a>
+      </div>
     </div>
   </section>
 
@@ -661,7 +725,7 @@
       <div class="section-head">
         <h2>Конструктор ценников</h2>
         <p><a href="../cenniki/">Подробнее о программе</a></p>
-        <p>Версия 1.4.0 — одно приложение с вкладками «Продукты» и «Промтовары». Печать на листах A4*, плакат «Акция A4». Офлайн-программа для Windows 10 и 11 от «Системы Порядка», ставится без прав администратора. Поддержки и доработок нет. Новые версии не входят.</p>
+        <p>Версия 1.4.0 — одно приложение с вкладками «Продукты» и «Промтовары». Печать на листах A4*, плакат «Акция A4». Программа для Windows 10 и 11 от «Системы Порядка», ставится без прав администратора. Поддержки и доработок нет. Новые версии не входят.</p>
       </div>
       <p class="note">Список товаров вводится вручную или загружается из Excel — на печать и в PDF. Логотип загружается один раз, программа его запоминает.</p>
 
@@ -720,7 +784,7 @@
             <h4>Как установлена и где работает</h4>
             <ul class="plain">
               <li>Windows 10 или 11. Открывается в Chrome, Яндекс Браузере или Edge свежей версии.</li>
-              <li>Интернет не нужен, регистрация для печати не нужна.</li>
+              <li>Интернет нужен, чтобы получить ключ и скачать установщик. Для печати регистрация не нужна.</li>
               <li>Можно работать с флешки, без установки. Установщик не требует прав администратора.</li>
             </ul>
           </article>
@@ -770,7 +834,7 @@
               <li>держите небольшой магазин или работаете как ИП, в том числе только открываете точку;</li>
               <li>уже ведёте список товаров с ценами в Excel или можете выгрузить его из учётной программы в Excel;</li>
               <li>печатаете ценники на обычном принтере, печать на листах A4;</li>
-              <li>нужна офлайн-программа на своём компьютере.</li>
+              <li>нужна программа, установленная на своём компьютере.</li>
             </ul>
           </article>
           <article>
@@ -792,9 +856,11 @@
           <li>Поддержки и доработок нет. Новые версии не входят.</li>
           <li>Оплата онлайн через Robokassa банковской картой; другие способы — на странице оплаты, если они там доступны. После оплаты ключ приходит на указанный e-mail, как правило, в течение нескольких минут, но не позднее 72 часов после поступления оплаты (п. 5.1 <a href="../oferta/">оферты</a>, ред. 16.12.2026).</li>
           <li>Цены в рублях. НДС не облагается (продавец применяет налог на профессиональный доход).</li>
+        <li>При покупке на Яндекс Маркете вы получаете лицензионный ключ и инструкцию со ссылкой на скачивание установщика: письмом на электронную почту, указанную при покупке, и (или) в разделе «Мои заказы», как правило, в течение 30 минут после оплаты. Возврат оформляется через Яндекс Маркет. Цена на Маркете может отличаться от цены на этом сайте (<a href="../oferta/">оферта</a>, п. 3.6).</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-gold" href="https://functions.yandexcloud.net/d4emimte5kcgk7rjs7ki?action=pay">Купить за 1 490 ₽</a>
+          <a class="btn btn-gold" href="https://market.yandex.ru/card/programma-dlya-pechati-tsennikov-iz-excel-sistema-poryadka-konstruktor-tsennikov-listy-a4-dlya-windows/260476552390475776?businessId=217150092" aria-label="Купить на Яндекс Маркете — Конструктор ценников">Купить на Яндекс Маркете</a>
+          <a class="btn" href="https://functions.yandexcloud.net/d4emimte5kcgk7rjs7ki?action=pay">Купить за 1 490 ₽</a>
           <a class="btn" href="mailto:sp-sales.rsh@yandex.ru?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D0%BE%D1%80%20%D1%86%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%20%E2%80%94%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81">Написать на почту</a>
         </div>
         <p>Оплачивая, вы принимаете <a href="../oferta/">оферту</a> (ред. 16.12.2026).</p>
@@ -813,7 +879,7 @@
 
       <div class="subblock" id="dostavka-i-vozvrat">
         <h3>Доставка и возврат</h3>
-        <p><strong>Получение.</strong> После оплаты на e-mail, указанный при оплате, приходит письмо с лицензионным ключом. Ссылку на установщик можно скачать на этой странице после оплаты (и в письме). Доставка не требуется: программа передаётся в электронном виде. Ключ направляется, как правило, в течение нескольких минут, но не позднее 72 часов после поступления оплаты (п. 5.1 <a href="../oferta/">оферты</a>).</p>
+        <p><strong>Получение при покупке на сайте.</strong> После оплаты на e-mail, указанный при оплате, приходит письмо с лицензионным ключом. Ссылку на установщик можно скачать на этой странице после оплаты (и в письме). Доставка не требуется: программа передаётся в электронном виде. Ключ направляется, как правило, в течение нескольких минут, но не позднее 72 часов после поступления оплаты (п. 5.1 <a href="../oferta/">оферты</a>).</p>
         <p><strong>Возврат.</strong> В течение 14 календарных дней со дня оплаты вы можете отказаться от покупки и вернуть деньги без объяснения причин, если ещё не начали пользоваться программой (не вводили ключ). Если ключ не принимается или программа не выполняет описанные на витрине функции на компьютере, который соответствует системным требованиям, вы вправе вернуть деньги или потребовать исправления в порядке раздела 12 <a href="../oferta/">оферты</a> и закона. Это не ограничивает ваши права по закону. Как оформить: письмо на <a href="mailto:sp-sales.rsh@yandex.ru">sp-sales.rsh@yandex.ru</a> с номером заказа. Деньги возвращаются не позднее 10 календарных дней со дня получения требования тем же способом, которым вы платили.</p>
       </div>
 
@@ -836,7 +902,7 @@
           </div>
           <div>
             <dt>Нужен ли интернет?</dt>
-            <dd>Нет. Программа работает без интернета. Регистрация для печати не нужна.</dd>
+            <dd>Интернет нужен, чтобы получить ключ и скачать установщик. Создание и печать ценников выполняются на вашем компьютере без интернета. Регистрация для печати не нужна.</dd>
           </div>
           <div>
             <dt>Какие файлы принимает программа?</dt>
@@ -852,7 +918,7 @@
           </div>
           <div>
             <dt>Как купить программу?</dt>
-            <dd>Нажмите «Купить за 1 490 ₽» и оплатите на странице Robokassa. Ключ придёт на e-mail, указанный при оплате, как правило, в течение нескольких минут, но не позднее 72 часов после поступления оплаты. Дополнительный компьютер — напишите на <a href="mailto:sp-sales.rsh@yandex.ru">sp-sales.rsh@yandex.ru</a>.</dd>
+            <dd>Нажмите «Купить за 1 490 ₽» и оплатите на странице Robokassa. Ключ придёт на e-mail, указанный при оплате, как правило, в течение нескольких минут, но не позднее 72 часов после поступления оплаты. Дополнительный компьютер — напишите на <a href="mailto:sp-sales.rsh@yandex.ru">sp-sales.rsh@yandex.ru</a>. Либо нажмите «Купить на Яндекс Маркете»: ключ передаст Яндекс Маркет, как правило, в течение 30 минут после оплаты.</dd>
           </div>
           <div>
             <dt>Windows показывает предупреждение SmartScreen. Это нормально?</dt>
@@ -862,7 +928,7 @@
       </div>
 
       <div class="subblock">
-        <p>Версия 1.4.0: вкладки «Продукты» и «Промтовары», логотип загружается один раз. Офлайн-программа для Windows. Поддержки и доработок нет. Новые версии не входят.</p>
+        <p>Версия 1.4.0: вкладки «Продукты» и «Промтовары», логотип загружается один раз. Программа для Windows. Поддержки и доработок нет. Новые версии не входят.</p>
         <p>Напишите на <a href="mailto:sp-sales.rsh@yandex.ru?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D0%BE%D1%80%20%D1%86%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%20%E2%80%94%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81">sp-sales.rsh@yandex.ru</a>.</p>
         <p class="signoff"><strong>«Система Порядка»</strong><a href="mailto:sp-sales.rsh@yandex.ru">sp-sales.rsh@yandex.ru</a></p>
       </div>
@@ -890,7 +956,7 @@
       </div>
       <div class="subblock">
         <h3>Совместимость</h3>
-        <p>Windows 10 и 11. Открывается в браузере на вашем компьютере (Chrome, Яндекс Браузер или Edge). Интернет для работы не нужен: данные никуда не отправляются.</p>
+        <p>Windows 10 и 11. Открывается в браузере на вашем компьютере (Chrome, Яндекс Браузер или Edge). Интернет нужен, чтобы получить ключ и скачать установщик. Расчёт выполняется на вашем компьютере без интернета, данные никуда не отправляются.</p>
       </div>
       <div class="subblock">
         <h3>Ограничения</h3>
@@ -915,11 +981,13 @@
           <li><strong>1 490 ₽</strong> за компьютер. Ключ приходит на почту, указанную при оплате: как правило за несколько минут, не позднее 72 часов (п. 5.1 <a href="../oferta/">оферты</a>).</li>
           <li>В письме — ссылка на установщик и файл ключа во вложении. Файл ключа открывается двойным щелчком, копировать ничего не нужно. Установщик сам ключ не применяет.</li>
           <li>Деньги можно вернуть в течение 14 дней, если Программа ещё не приняла ключ: вы не вводили ключ и не открывали файл ключа так, чтобы Программа запустилась с ним. Получение письма и сохранение файла ключа возврату не мешают. Условия — в <a href="../oferta/">оферте</a> (ред. 16.12.2026, п. 1.12 и 12.1) и лицензионном соглашении.</li>
+          <li>При покупке на Яндекс Маркете вы получаете лицензионный ключ и инструкцию со ссылкой на скачивание установщика: письмом на электронную почту, указанную при покупке, и (или) в разделе «Мои заказы», как правило, в течение 30 минут после оплаты. Возврат оформляется через Яндекс Маркет. Цена на Маркете может отличаться от цены на этом сайте (<a href="../oferta/">оферта</a>, п. 3.6).</li>
           <li>Цены в рублях. НДС не облагается (продавец применяет налог на профессиональный доход).</li>
         </ul>
       </div>
       <div class="actions">
-        <a class="btn btn-gold" href="https://functions.yandexcloud.net/d4emimte5kcgk7rjs7ki?action=pay&amp;product=KALK">Купить за 1 490 ₽</a>
+        <a class="btn btn-gold" href="https://market.yandex.ru/card/programma-dlya-rascheta-pribyli-magazina-sistema-poryadka-kalkulyator-magazina-sredniy-chek-okupayemost-dlya-windows/260476925448654848?businessId=217150092" aria-label="Купить на Яндекс Маркете — Калькулятор магазина">Купить на Яндекс Маркете</a>
+        <a class="btn" href="https://functions.yandexcloud.net/d4emimte5kcgk7rjs7ki?action=pay&amp;product=KALK">Купить за 1 490 ₽</a>
         <a class="btn" href="mailto:sp-sales.rsh@yandex.ru?subject=%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D0%B0%20%E2%80%94%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81">Написать на почту</a>
       </div>
       <p>Оплачивая, вы принимаете <a href="../oferta/">оферту</a> (ред. 16.12.2026). Оплата онлайн через Robokassa банковской картой; другие способы — на странице оплаты, если они там доступны.</p>
@@ -935,16 +1003,19 @@
   </section>
 
 
-  <section class="band raised" id="kofus">
+  <section class="band raised" id="kalkulyator-biznes-plana">
+    <span id="kofus" aria-hidden="true"></span>
     <div class="wrap">
       <div class="section-head">
-        <h2>Кофус</h2>
-        <p>«Кофус» — программа «Системы Порядка» для проверки бизнес-идеи по вашим цифрам. В разделе «Про бизнес» вы отвечаете на понятные вопросы про рынок, модель заработка, риски и команду. В разделе «Про деньги» вводите продажи, долю закупок, постоянные траты, стартовые вложения и налоговый режим. Программа сразу показывает индекс идеи, слабые места, прибыль после налогов, точку безубыточности, срок возврата вложений и деньги, которые зависнут в обороте.</p>
+        <h2>Калькулятор бизнес-плана</h2>
+<p>«Калькулятор бизнес-плана» 1.0.0 — программа «Системы Порядка» для Windows. До вложения денег она рассчитывает финансовую модель бизнеса по вашим цифрам. Текстовый бизнес-план программа не составляет. В разделе «Про бизнес» вы отвечаете на вопросы про рынок, модель заработка, риски и команду. В разделе «Про деньги» вводите продажи, долю закупок, постоянные траты, стартовые вложения и налоговый режим. Программа показывает индекс идеи, слабые места, расчётную прибыль после налогов, точку безубыточности, расчётный срок возврата вложений и деньги, которые зависнут в обороте.</p>
       </div>
       <div class="status-row">
-        <span class="chip chip-soon" data-kofus-status>Ожидается</span>
+        <span class="chip chip-paid" data-kbp-status>В продаже</span>
+        <span class="footnote kbp-version">Версия 1.0.0 · Windows · 4 990 ₽</span>
       </div>
-      <img class="kofus-shot" src="screens/kofus-glavnyy-ekran.webp" alt="Окно программы «Кофус»: слева вопросы про бизнес, справа индекс идеи, прибыль после налогов и срок возврата вложений. Цифры условные." width="1366" height="800" loading="lazy" />
+      <img class="kbp-shot" src="screens/kalkulyator-biznes-plana-glavnyy-ekran.webp" alt="Окно программы «Калькулятор бизнес-плана»: слева вопросы про бизнес, справа индекс идеи, прибыль после налогов и срок возврата вложений. Цифры условные." width="1280" height="800" loading="lazy" />
+      <p class="footnote">Встроенный пример программы, данные вымышленные.</p>
       <div class="subblock">
         <h3>Что делает программа</h3>
         <ul class="plain">
@@ -957,39 +1028,78 @@
       <div class="subblock">
         <h3>На каком компьютере работает</h3>
         <ul class="plain">
-          <li>Windows 10 и 11. Права администратора не нужны.</li>
-          <li>Открывается в браузере на вашем компьютере (Chrome, Яндекс Браузер или Edge). Интернет для работы не нужен: расчёт выполняется на компьютере, введённые данные остаются на нём.</li>
+          <li>Программа для Windows.</li>
+          <li>Открывается в браузере на вашем компьютере (Chrome, Яндекс Браузер или Edge). Интернет нужен, чтобы получить ключ и скачать установщик. Расчёт и проверка ключа выполняются на вашем компьютере без интернета, введённые данные остаются на нём.</li>
         </ul>
       </div>
-      <div class="subblock kofus-warn" role="note" aria-label="Что покажет Windows при установке">
+      <div class="subblock kbp-warn" role="note" aria-label="Что покажет Windows при установке">
         <h3>Что покажет Windows при установке — прочитайте до оплаты</h3>
         <p><strong>При первом запуске установщика Windows покажет синее окно «Система Windows защитила ваш компьютер».</strong> Так Windows предупреждает о программах небольших разработчиков: у нашей программы нет платной подписи издателя. Окно появляется один раз при установке.</p>
-        <p class="kofus-warn-do"><strong>Что сделать:</strong> нажмите «Подробнее», затем «Выполнить в любом случае».</p>
+        <p class="kbp-warn-do"><strong>Что сделать:</strong> нажмите «Подробнее», затем «Выполнить в любом случае».</p>
         <img src="screens/kofus-windows-warning.png" alt="Окно Windows «Система Windows защитила ваш компьютер»: шаг 1 — кнопка «Подробнее», шаг 2 — кнопка «Выполнить в любом случае». Условный пример." width="1196" height="444" loading="lazy" />
-        <p class="kofus-warn-note">Рисунок — условный пример окна Windows. На вашем компьютере оформление может немного отличаться. Установщик нужно скачивать только по ссылке из письма с ключом. Эта инструкция есть и в письме, и в файле «Как установить.pdf», который ставится вместе с программой.</p>
+        <p class="kbp-warn-note">Рисунок — условный пример окна Windows. На вашем компьютере оформление может немного отличаться. Скачивайте установщик только по ссылке из инструкции, полученной после оплаты через Яндекс Маркет.</p>
       </div>
-      <div class="subblock" id="kofus-cena">
+      <div class="subblock" id="kalkulyator-biznes-plana-cena"><span id="kofus-cena" aria-hidden="true"></span>
         <h3>Цена и порядок выдачи</h3>
         <ul class="plain">
-          <li><strong>3 999 ₽</strong> за один компьютер до 28.02.2027, затем 4 999 ₽. Поддержки и доработок нет. Новые версии не входят.</li>
-          <li>После оплаты на вашу почту приходит письмо: в нём ссылка на установщик и файл ключа во вложении. Файл ключа открывается двойным щелчком, копировать ничего не нужно. Ключ применяете вы сами, когда будете готовы начать.</li>
-          <li data-kofus-delivery hidden>Ключ приходит на почту, указанную при оплате, как правило, в течение нескольких минут, но не позднее 72 часов после поступления оплаты (п. 5.1 <a href="../oferta/">оферты</a>).</li>
-          <li>Деньги можно вернуть в течение 14 дней, если Программа ещё не приняла ключ: вы не вводили ключ и не открывали файл ключа так, чтобы Программа запустилась с ним. Получение письма и сохранение файла ключа возврату не мешают. Условия — в <a href="../oferta/">оферте</a> (ред. 16.12.2026, п. 1.12 и 12.1) и лицензионном соглашении.</li>
+          <li><strong>4 990 ₽</strong> — простая (неисключительная) лицензия «Калькулятора бизнес-плана» 1.0.0 на один компьютер. Обновления, техническая поддержка, доработки и консультации в стоимость не входят и не предоставляются.</li>
+          <li>Это цифровой товар, без физического носителя. При покупке на Яндекс Маркете вы получаете лицензионный ключ и инструкцию со ссылкой на скачивание установщика: письмом на электронную почту, указанную при покупке, и (или) в разделе «Мои заказы», как правило, в течение 30 минут после оплаты. Возврат оформляется через Яндекс Маркет. Цена на Маркете может отличаться от цены на этом сайте (<a href="../oferta/">оферта</a>, п. 3.6).</li>
+          <li>Вернуть деньги можно в течение 14 календарных дней с даты оплаты, пока программа не приняла ключ. Получение ключа, скачивание установщика и сохранение файла ключа возврату не мешают. Условия — в <a href="../oferta/">оферте</a> (ред. 16.12.2026, п. 1.12, 3.6 и 12.1). Права покупателя по закону сохраняются.</li>
+          <li>Цены в рублях. НДС не облагается (продавец применяет налог на профессиональный доход).</li>
         </ul>
       </div>
       <div class="subblock">
         <h3>Что важно знать</h3>
         <ul class="plain">
-          <li>Расчёт — оценка для решения, а не бухгалтерская, налоговая или юридическая консультация. Перед решением проверьте налоги с бухгалтером.</li>
-          <li>Налоги считаются упрощённо по ставкам 2026 года: общая система — для ООО (НДС 22 %, налог на прибыль 25 %), упрощёнка 6 % с доходов или 15 % с доходов за вычетом расходов. Не учтены амортизация, налог на имущество, пониженные ставки НДС, льготы и вычеты. Для ИП на общей системе расчёт не подходит.</li>
+          <li>Расчёт носит справочный характер: это упрощённая оценка для принятия решения, а не бухгалтерская, налоговая или юридическая консультация. Результат не гарантирует прибыль, окупаемость, привлечение инвестиций, одобрение кредита или получение субсидии. Перед решением проверьте налоги с бухгалтером.</li>
+          <li>Налоги считаются упрощённо по ставкам 2026 года; при расчётах за другие годы проверьте действующие ставки отдельно. Режимы расчёта: общая система — для ООО (НДС 22 %, налог на прибыль 25 %), упрощёнка 6 % с доходов или 15 % с доходов за вычетом расходов. Не учтены амортизация, налог на имущество, пониженные ставки НДС, льготы и вычеты. Для ИП на общей системе расчёт не подходит.</li>
           <li>Комиссии, логистику и тарифы торговых площадок программа отдельно не считает.</li>
           <li>Данные хранятся на вашем компьютере: делайте резервные копии, сохраняйте проект в файл.</li>
           <li>Одна лицензия — один компьютер.</li>
         </ul>
       </div>
-      <div class="actions" data-kofus-actions>
-        <a class="btn" href="mailto:sp-sales.rsh@yandex.ru?subject=%D0%9A%D0%BE%D1%84%D1%83%D1%81%20%E2%80%94%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D1%82%D0%B5%20%D0%BE%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%B5">Сообщить о запуске</a>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://market.yandex.ru/card/programma-dlya-rascheta-biznes-idei-sistema-poryadka-kalkulyator-biznes-plana-finansovaya-model-okupayemost-dlya-windows/263630923651448832?businessId=217150092" aria-label="Купить на Яндекс Маркете — Калькулятор бизнес-плана">Купить на Яндекс Маркете</a>
+        <a class="btn" href="mailto:sp-sales.rsh@yandex.ru?subject=%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BF%D0%BB%D0%B0%D0%BD%D0%B0%20%E2%80%94%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D0%B8">Написать на почту</a>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="orgstruktura">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Оргструктура 2.0</h2>
+        <p>«Оргструктура 2.0» — программа «Системы Порядка» для Windows. Постройте схему подчинения сотрудников или подразделений компании и распечатайте её на листах А4.</p>
+      </div>
+      <div class="status-row">
+        <span class="chip chip-paid">В продаже</span>
+      </div>
+      <div class="subblock">
+        <h3>Что делает программа</h3>
+        <ul class="plain">
+          <li>Создаёт схему подчинения по людям или по подразделениям.</li>
+          <li>Печатает схему на 1, 4 или 6 листах А4 в альбомной или книжной ориентации, с метками совмещения для склейки.</li>
+          <li>Сохраняет схемы на вашем компьютере.</li>
+        </ul>
+        <p><a href="../shema-podchineniya/">Подробнее об «Оргструктуре 2.0»</a></p>
+      </div>
+      <div class="subblock" id="orgstruktura-cena">
+        <h3>Цена и порядок выдачи</h3>
+        <ul class="plain">
+          <li><strong>1&nbsp;490&nbsp;₽</strong> — цена за версию 2.0. Обновления, техническая поддержка, доработки и консультации в стоимость не входят.</li>
+          <li>При покупке на Яндекс Маркете ключ не нужен: Маркет передаёт номер покупки и инструкцию с персональной ссылкой на скачивание установщика, как правило, в течение 30 минут после оплаты. Возврат оформляется через Яндекс Маркет.</li>
+          <li>При покупке на сайте письмо с персональной ссылкой на установщик приходит на e-mail, указанный при оплате, как правило, в течение нескольких минут, но не позднее 72 часов.</li>
+          <li>Вернуть деньги можно в течение 14 календарных дней с даты оплаты, если программа ещё не запускалась. Условия — в <a href="../oferta/">оферте</a> (ред. 16.12.2026, п. 1.12, 3.6 и 12.1).</li>
+          <li>Установщик пока не подписан сертификатом. При предупреждении Windows нажмите «Подробнее», затем «Выполнить в любом случае».</li>
+          <li>Цены в рублях. НДС не облагается (продавец применяет налог на профессиональный доход).</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://market.yandex.ru/card/programma-dlya-postroyeniya-orgstruktury-sistema-poryadka-orgstruktura-20-konstruktor-skhemy-podchineniya-dlya-windows/260463234959380480?businessId=217150092" aria-label="Купить на Яндекс Маркете — Оргструктура 2.0">Купить на Яндекс Маркете</a>
+        <a class="btn" href="https://functions.yandexcloud.net/d4emimte5kcgk7rjs7ki?action=pay&amp;product=OS">Купить за 1&nbsp;490&nbsp;₽</a>
+        <a class="btn" href="../shema-podchineniya/">Подробнее</a>
+      </div>
+      <p class="footnote">Оплачивая, вы принимаете <a href="../oferta/">оферту</a> (ред. 16.12.2026).</p>
     </div>
   </section>
 
